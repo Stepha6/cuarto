@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Galería de los Sueños de Stepha</title>
+<style>
+  :root{
+    --bg:#f9eaf0;
+    --accent:#7a5a45;
+    --muted:#f0e7e9;
+    --card-bg: rgba(255,255,255,0.8);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;font-family:Inter, "Helvetica Neue", Arial, sans-serif}
+  body{
+    margin:0;
+    min-height:100vh;
+    background: linear-gradient(180deg,#fff 0%,var(--bg) 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px;
+    color:var(--accent);
+  }
+  .frame{
+    width:100%;
+    max-width:860px;
+    background:var(--card-bg);
+    border-radius:20px;
+    padding:28px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    position:relative;
+    overflow:hidden;
+  }
+  /* soft background photo (use bedroom-bg.jpg) */
+  .bg-photo{
+    position:absolute;
+    right:-10%;
+    top:-10%;
+    width:60%;
+    height:120%;
+    background-image: url("bedroom-bg.jpg");
+    background-size:cover;
+    background-position:center;
+    filter: blur(8px) saturate(0.85) brightness(0.9);
+    opacity:0.35;
+    transform:scale(1.05);
+    pointer-events:none;
+  }
+  h1{
+    margin:6px 0 8px 0;
+    font-size:36px;
+    line-height:1.03;
+    letter-spacing:-0.5px;
+    color:var(--accent);
+  }
+  p.lead{
+    margin:0 0 18px 0;
+    color:#6a4f40;
+    font-style:italic;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns: 1fr 220px;
+    gap:18px;
+    align-items:start;
+  }
+  .main-photo{
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 6px 18px rgba(0,0,0,0.06);
+  }
+  .main-photo img{ width:100%; height:auto; display:block; }
+  .side{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .thumb{
+    background:#fff;
+    border-radius:12px;
+    padding:8px;
+    text-align:center;
+    box-shadow:0 6px 18px rgba(0,0,0,0.04);
+  }
+  .thumb img{ width:100%; height:auto; border-radius:6px; display:block; }
+  .btn{
+    display:inline-block;
+    margin-top:8px;
+    background:var(--accent);
+    color:white;
+    padding:12px 18px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:600;
+  }
+  blockquote{
+    margin:20px 0 0 0;
+    border-left:4px solid #e8d6d8;
+    padding-left:12px;
+    color:#6a4f40;
+    font-style:italic;
+  }
+  footer{
+    margin-top:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .note{
+    color:#5d463a;
+    font-weight:600;
+  }
+  @media(max-width:720px){
+    .grid{grid-template-columns: 1fr; }
+    .side{flex-direction:row; gap:10px; overflow:auto;}
+    .bg-photo{ display:none; }
+  }
+</style>
+</head>
+<body>
+  <div class="frame" role="main">
+    <div class="bg-photo" aria-hidden="true"></div>
+
+    <h1>Bienvenidos a la Galería de los Sueños de Stepha</h1>
+    <p class="lead">Un rincón donde descansan las ideas, la música y los recuerdos.</p>
+
+    <div class="grid">
+      <!-- Main image: bedroom closeup - replace file with your photo -->
+      <div class="main-photo">
+        <img src="bedroom-close.jpg" alt="Rincón con cama y peluches - Galería de Stepha">
+      </div>
+
+      <!-- Side column: posters / wall image -->
+      <div class="side">
+        <div class="thumb">
+          <img src="wall-posters.jpg" alt="Pared de pósters y notas">
+        </div>
+
+        <div class="thumb" style="display:flex;flex-direction:column;gap:8px;align-items:center;">
+          <div style="font-weight:700;">Playlist del museo</div>
+          <a class="btn" id="openPlaylist" href="#" target="_blank" rel="noopener">Abrir playlist</a>
+        </div>
+      </div>
+    </div>
+
+    <blockquote>“Cada rincón tiene una historia por soñar.”</blockquote>
+
+    <footer>
+      <div class="note">No tocar las exhibiciones… a menos que quieras tocar el piano 🎹</div>
+      <div style="font-size:13px;color:#6a4f40;">Gracias por visitar este rincón donde florecen los sueños.</div>
+    </footer>
+  </div>
+
+<script>
+  // Replace this URL with your Spotify playlist link
+  const spotifyLink = "https://spotify.link/JFqsUsAWLXb";
+  document.getElementById("openPlaylist").setAttribute("href", spotifyLink);
+
+  // Helper: if user wants to open as embedded, they can replace btn with embed iframe.
+</script>
+</body>
+</html>
